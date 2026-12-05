@@ -1,0 +1,49 @@
+name: benchmark
+# Live A/B run against the Anthropic API. Manual trigger only, so it never
+# spends tokens on an ordinary push. Needs the ANTHROPIC_API_KEY repo secret.
+on:
+  workflow_dispatch:
+    inputs:
+      thresholds:
+        description: "Comma-separated line thresholds"
+        default: "150,350,800"
+      reps:
+        description: "Repetitions per task"
+        default: "1"
+      only:
+        description: "Optional task ids or categories (blank = all)"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch eval target (psf/requests, pinned)
+        run: |
+          git clone -q https://github.com/psf/requests /tmp/requests
+          git -C /tmp/requests checkout -q 76dfda3dbbe33933fa68700320ad889a3b97aa6a
+          pip install -q pytest urllib3 charset_normalizer idna certifi
+      - name: Run A/B
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python3 lab/shunt_ab.py --target-dir /tmp/requests \
+            --thresholds "${{ inputs.thresholds }}" --reps "${{ inputs.reps }}" \
+            --only "${{ inputs.only }}"
+          cat results/*/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: shunt-lab-results, path: results/ }
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git commit -m "Benchmark results (thresholds ${{ inputs.thresholds }}, reps ${{ inputs.reps }})" || exit 0
+          git push
