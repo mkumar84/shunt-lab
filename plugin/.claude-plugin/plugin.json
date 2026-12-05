@@ -1,0 +1,11 @@
+{
+  "name": "shunt-lab",
+  "displayName": "Shunt Lab",
+  "version": "0.1.0",
+  "description": "Fork of Spotify's shunt plugin that delegates large file reads and boilerplate generation to Claude Haiku via the Anthropic API, plus an A/B harness that measures whether delegation keeps answers correct.",
+  "author": { "name": "Mahesh Kumar" },
+  "repository": "https://github.com/mkumar84/shunt-lab",
+  "license": "Apache-2.0",
+  "keywords": ["token-optimization", "model-routing", "delegation", "evals"],
+  "skills": "./skills/"
+}

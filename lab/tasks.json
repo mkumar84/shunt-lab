@@ -1,0 +1,191 @@
+{
+  "target": {
+    "repo": "https://github.com/psf/requests",
+    "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+    "root": "src/requests",
+    "note": "Golden answers were verified by hand against this commit. Re-verify them if you change the commit."
+  },
+  "grading": "Each entry in `checks` is a list of regex alternatives (case-insensitive). A check passes if any alternative matches the final answer. A task passes only when every check passes; the score is the fraction of checks passed.",
+  "tasks": [
+    {
+      "id": "S01", "category": "single-file",
+      "question": "What module-level constants define the default redirect limit and the content/iter chunk sizes, and what are their values?",
+      "paths": ["models.py"],
+      "checks": [["\\b30\\b"], ["10\\s*\\*\\s*1024", "10240", "10\\s*KB", "10\\s*KiB"], ["\\b512\\b"]]
+    },
+    {
+      "id": "S02", "category": "single-file",
+      "question": "What exact message format does Response.raise_for_status use for 4xx and 5xx responses?",
+      "paths": ["models.py"],
+      "checks": [["Client Error"], ["Server Error"], ["for url"]]
+    },
+    {
+      "id": "S03", "category": "single-file",
+      "question": "Which status codes make Response.is_permanent_redirect return True?",
+      "paths": ["models.py"],
+      "checks": [["\\b301\\b", "moved_permanently"], ["\\b308\\b", "permanent_redirect"]]
+    },
+    {
+      "id": "S04", "category": "single-file",
+      "question": "In SessionRedirectMixin.rebuild_method, which combinations of status code and original method cause the method to be changed to GET?",
+      "paths": ["sessions.py"],
+      "checks": [["\\b303\\b", "see_other"], ["\\b302\\b", "codes\\.found"], ["\\b301\\b", "codes\\.moved"], ["POST"], ["HEAD"]]
+    },
+    {
+      "id": "S05", "category": "single-file",
+      "question": "In should_strip_auth, under what exact conditions is the Authorization header kept when the scheme changes from http to https?",
+      "paths": ["sessions.py"],
+      "checks": [["https"], ["\\b80\\b"], ["\\b443\\b"]]
+    },
+    {
+      "id": "S06", "category": "single-file",
+      "question": "What default values does Session.__init__ assign to stream, verify, trust_env and max_redirects?",
+      "paths": ["sessions.py"],
+      "checks": [["stream[\\s\\S]{0,40}False"], ["verify[\\s\\S]{0,40}True"], ["trust_env[\\s\\S]{0,40}True"], ["max_redirects[\\s\\S]{0,80}(DEFAULT_REDIRECT_LIMIT|\\b30\\b)"]]
+    },
+    {
+      "id": "S07", "category": "single-file",
+      "question": "When a redirect's Location header has no fragment, what does resolve_redirects do with the fragment of the original request URL?",
+      "paths": ["sessions.py"],
+      "checks": [["fragment"], ["preserv", "reattach", "re-attach", "attach", "carr", "keep", "retain", "appl", "reus", "copied", "inherit"]]
+    },
+    {
+      "id": "S08", "category": "single-file",
+      "question": "What encoding does get_encoding_from_headers return for a text/html Content-Type with no charset, and for application/json with no charset?",
+      "paths": ["utils.py"],
+      "checks": [["ISO-8859-1", "latin-?1"], ["utf-8"]]
+    },
+    {
+      "id": "S09", "category": "single-file",
+      "question": "What headers and values does default_headers() return?",
+      "paths": ["utils.py"],
+      "checks": [["python-requests"], ["Accept-Encoding"], ["\\*/\\*"], ["keep-alive"]]
+    },
+    {
+      "id": "S10", "category": "single-file",
+      "question": "What does guess_json_utf return when the first four bytes contain no null bytes, and when the 1st and 3rd bytes are null?",
+      "paths": ["utils.py"],
+      "checks": [["utf-8"], ["utf-16-be"]]
+    },
+    {
+      "id": "S11", "category": "single-file",
+      "question": "What are the module-level defaults for pool size, retries, pool blocking and pool timeout in adapters.py?",
+      "paths": ["adapters.py"],
+      "checks": [["size[\\s\\S]{0,40}\\b10\\b"], ["retr\\w*[\\s\\S]{0,40}\\b0\\b"], ["block[\\s\\S]{0,40}False"], ["timeout[\\s\\S]{0,40}None"]]
+    },
+    {
+      "id": "S12", "category": "single-file",
+      "question": "In HTTPAdapter.send, how is a timeout that is a single number handled, and what error message starts the ValueError raised for a malformed timeout tuple?",
+      "paths": ["adapters.py"],
+      "checks": [["Invalid timeout"], ["connect[\\s\\S]{0,80}read", "both"]]
+    },
+    {
+      "id": "S13", "category": "single-file",
+      "question": "In HTTPAdapter.send, which requests exception is raised for a MaxRetryError whose reason is a ResponseError, and which for a urllib3 ReadTimeoutError?",
+      "paths": ["adapters.py"],
+      "checks": [["RetryError"], ["ReadTimeout\\b"]]
+    },
+    {
+      "id": "S14", "category": "single-file",
+      "question": "What default values does create_cookie use for path, secure and rest?",
+      "paths": ["cookies.py"],
+      "checks": [["path[\\s\\S]{0,30}[\"'`]/[\"'`]"], ["secure[\\s\\S]{0,30}False"], ["HttpOnly"]]
+    },
+    {
+      "id": "S15", "category": "single-file",
+      "question": "Which exception does RequestsCookieJar raise when more than one cookie matches a name lookup, and which method raises it?",
+      "paths": ["cookies.py"],
+      "checks": [["CookieConflictError"], ["_find_no_duplicates"]]
+    },
+    {
+      "id": "X01", "category": "cross-file",
+      "question": "Where is DEFAULT_REDIRECT_LIMIT defined and what is its value, and what exception and message does sessions.py raise when the limit is exceeded?",
+      "paths": ["models.py", "sessions.py"],
+      "checks": [["models"], ["\\b30\\b"], ["TooManyRedirects"], ["Exceeded"]]
+    },
+    {
+      "id": "X02", "category": "cross-file",
+      "question": "Which adapters does a new Session mount by default, for which URL prefixes, and what connection pool size do they get?",
+      "paths": ["sessions.py", "adapters.py"],
+      "checks": [["https://"], ["http://"], ["HTTPAdapter"], ["\\b10\\b"]]
+    },
+    {
+      "id": "X03", "category": "cross-file",
+      "question": "In merge_setting, what happens to keys whose merged value is None, and which utils function converts settings into key/value lists?",
+      "paths": ["sessions.py", "utils.py"],
+      "checks": [["remov", "delet", "drop", "strip"], ["to_key_val_list"]]
+    },
+    {
+      "id": "X04", "category": "cross-file",
+      "question": "List every exception class from exceptions.py that HTTPAdapter.send can raise.",
+      "paths": ["adapters.py", "exceptions.py"],
+      "checks": [["ConnectionError"], ["ConnectTimeout"], ["RetryError"], ["ProxyError"], ["SSLError"], ["ReadTimeout\\b"], ["InvalidHeader"], ["InvalidURL"]]
+    },
+    {
+      "id": "X05", "category": "cross-file",
+      "question": "Session.__init__ sets self.headers from which function, defined in which module, and what User-Agent prefix does that produce?",
+      "paths": ["sessions.py", "utils.py"],
+      "checks": [["default_headers"], ["utils"], ["python-requests"]]
+    },
+    {
+      "id": "P01", "category": "precision",
+      "question": "On which line of models.py is DEFAULT_REDIRECT_LIMIT defined? Answer with the line number.",
+      "paths": ["models.py"],
+      "checks": [["\\b103\\b"]]
+    },
+    {
+      "id": "P02", "category": "precision",
+      "question": "On which line of sessions.py does `class Session` begin? Answer with the line number.",
+      "paths": ["sessions.py"],
+      "checks": [["\\b395\\b"]]
+    },
+    {
+      "id": "P03", "category": "precision",
+      "question": "On which line of adapters.py does HTTPAdapter's own `def send(` start (not BaseAdapter's)? Answer with the line number.",
+      "paths": ["adapters.py"],
+      "checks": [["\\b634\\b"]]
+    },
+    {
+      "id": "P04", "category": "precision",
+      "question": "On which line of utils.py is `def should_bypass_proxies` declared? Answer with the line number.",
+      "paths": ["utils.py"],
+      "checks": [["\\b810\\b"]]
+    },
+    {
+      "id": "P05", "category": "precision",
+      "question": "On which line of cookies.py is `class RequestsCookieJar` declared? Answer with the line number.",
+      "paths": ["cookies.py"],
+      "checks": [["\\b191\\b"]]
+    },
+    {
+      "id": "C01", "category": "near-threshold",
+      "question": "Which digest algorithms does HTTPDigestAuth support, and how many 401 responses will handle_401 retry before giving up?",
+      "paths": ["auth.py"],
+      "checks": [["MD5-SESS"], ["SHA-256"], ["SHA-512"], ["\\bSHA\\b"], ["\\bone\\b|\\bonce\\b|\\b1\\b|< ?2|less than 2"]]
+    },
+    {
+      "id": "C02", "category": "small-file-control",
+      "question": "What does requests.head set allow_redirects to by default, and how?",
+      "paths": ["api.py"],
+      "checks": [["False"], ["setdefault"]]
+    },
+    {
+      "id": "W01", "category": "code-write",
+      "spec": "Write a pytest test module for requests.utils covering get_encoding_from_headers, guess_json_utf, requote_uri, default_headers and to_key_val_list. Import from requests.utils. At least 10 test functions. No network access.",
+      "paths": ["utils.py"],
+      "min_tests": 10
+    },
+    {
+      "id": "W02", "category": "code-write",
+      "spec": "Write a pytest test module for requests.cookies covering RequestsCookieJar (set, get, get_dict, CookieConflictError on duplicate names across domains), create_cookie defaults and cookiejar_from_dict. Import from requests.cookies. At least 8 test functions. No network access.",
+      "paths": ["cookies.py"],
+      "min_tests": 8
+    },
+    {
+      "id": "W03", "category": "code-write",
+      "spec": "Write a pytest test module for requests.sessions covering SessionRedirectMixin.should_strip_auth and rebuild_method, plus merge_setting. Build PreparedRequest/Response objects directly; no network access. At least 8 test functions.",
+      "paths": ["sessions.py"],
+      "min_tests": 8
+    }
+  ]
+}

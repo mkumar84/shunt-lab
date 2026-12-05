@@ -1,0 +1,14 @@
+Shunt Lab
+Copyright 2026 Mahesh Kumar
+
+This product includes software developed by Spotify AB as part of
+portal-ai-plugins (https://github.com/spotify/portal-ai-plugins),
+licensed under the Apache License, Version 2.0.
+
+Modifications to the original shunt plugin:
+- Replaced the Spotify Portal / AiKA transport (scripts/lib/aika.sh) with a
+  direct Anthropic Messages API transport (scripts/lib/worker.sh).
+- Mode instructions moved into plugin/modes/*.md as system prompts.
+- Hook and skill wording updated to refer to a generic worker model.
+- Replaced the transport evals and removed the Portal-based benchmark,
+  superseded by the A/B harness in lab/.

@@ -1,0 +1,20 @@
+name: offline-checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch eval target (psf/requests, pinned)
+        run: |
+          git clone -q https://github.com/psf/requests /tmp/requests
+          git -C /tmp/requests checkout -q 76dfda3dbbe33933fa68700320ad889a3b97aa6a
+          pip install -q pytest urllib3 charset_normalizer idna certifi
+      - name: Hook + transport evals
+        run: bash plugin/evals/run.sh
+      - name: Golden answer checks
+        run: python3 lab/verify_golden.py --target-dir /tmp/requests
+      - name: Harness dry run (mock API)
+        run: python3 lab/shunt_ab.py --target-dir /tmp/requests --dry-run --thresholds 350

@@ -1,0 +1,7 @@
+{
+  "name": "shunt-lab",
+  "owner": { "name": "Mahesh Kumar" },
+  "plugins": [
+    { "name": "shunt-lab", "source": "./plugin", "description": "Delegate large reads and boilerplate to Claude Haiku, with hook enforcement." }
+  ]
+}

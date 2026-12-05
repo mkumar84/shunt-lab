@@ -1,0 +1,8 @@
+{
+  "_note": "USD per million tokens, Anthropic first-party API list prices as of Dec 2026. Verify at https://platform.claude.com/docs/en/about-claude/pricing before publishing numbers. long_context applies when a single prompt exceeds threshold_tokens.",
+  "models": {
+    "claude-haiku-5-5": { "input": 0.10, "output": 0.50, "long_context": { "threshold_tokens": 100000, "input": 0.50, "output": 2.50 } },
+    "claude-sonnet-5-5": { "input": 2.00, "output": 10.00 },
+    "claude-opus-5-5": { "input": 4.00, "output": 20.00 }
+  }
+}
